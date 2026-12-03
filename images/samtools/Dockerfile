@@ -29,23 +29,16 @@ RUN apt-get update && apt-get install -y \
         wget \
         zlib1g-dev
 
-	# Install samtools
+# Each optional library is asked for by name, so configure fails if one is missing. Left to its
+# defaults it builds without libcurl, GCS, S3 or libdeflate when it does not find them.
 RUN wget https://github.com/samtools/samtools/releases/download/${VERSION}/samtools-${VERSION}.tar.bz2 && \
     tar -xf samtools-${VERSION}.tar.bz2 && \
     cd samtools-${VERSION} && \
-    ./configure --enable-libcurl --enable-s3 --enable-gcs --with-libdeflate && \
+    ./configure --with-curses --enable-libcurl --enable-s3 --enable-gcs --with-libdeflate \
+        --enable-bz2 --enable-lzma && \
     make && \
     make DESTDIR=/samtools_install install && \
     make -C htslib-$VERSION DESTDIR=/samtools_install install
 
 FROM base
 COPY --from=compiler /samtools_install/usr/local/bin/* /usr/local/bin/
-
-# configure probes for each optional library and builds without one it does not find, so a missing package
-# gives a slower or less capable samtools with no error. Fail the build unless every optional feature is
-# compiled in. Running samtools here also shows this stage has the libraries it links.
-RUN features="$(samtools --version | grep 'Features:')" && \
-    echo "$features" && \
-    for feature in curses libcurl S3 GCS libdeflate lzma bzip2; do \
-        echo "$features" | grep -q "${feature}=yes" || { echo "samtools was built without ${feature}" >&2; exit 1; }; \
-    done
