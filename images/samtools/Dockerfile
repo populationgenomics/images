@@ -5,8 +5,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y \
         libbz2-1.0 \
         libcurl4 \
+        libdeflate0 \
         liblzma5 \
-        libncurses5-dev \
+        libncursesw6 \
         libssl3 \
         procps \
         zlib1g && \
@@ -20,6 +21,7 @@ RUN apt-get update && apt-get install -y \
         gcc \
         libbz2-dev \
         libcurl4-openssl-dev \
+        libdeflate-dev \
         liblzma-dev \
         libncurses5-dev \
         libssl-dev \
@@ -27,11 +29,13 @@ RUN apt-get update && apt-get install -y \
         wget \
         zlib1g-dev
 
-	# Install samtools
+# Each optional library is asked for by name, so configure fails if one is missing. Left to its
+# defaults it builds without libcurl, GCS, S3 or libdeflate when it does not find them.
 RUN wget https://github.com/samtools/samtools/releases/download/${VERSION}/samtools-${VERSION}.tar.bz2 && \
     tar -xf samtools-${VERSION}.tar.bz2 && \
     cd samtools-${VERSION} && \
-    ./configure --enable-libcurl --enable-s3 --enable-gcs && \
+    ./configure --with-curses --enable-libcurl --enable-s3 --enable-gcs --with-libdeflate \
+        --enable-bz2 --enable-lzma && \
     make && \
     make DESTDIR=/samtools_install install && \
     make -C htslib-$VERSION DESTDIR=/samtools_install install
