@@ -9,6 +9,7 @@ LABEL \
 RUN apt-get update && apt-get install -y \
         libbz2-1.0 \
         libcurl4 \
+        libdeflate0 \
         liblzma5 \
         libssl3 \
         zlib1g && \
@@ -20,6 +21,7 @@ FROM base AS compiler
 RUN apt-get update && apt-get install -y \
         libbz2-dev \
         libcurl4-openssl-dev \
+        libdeflate-dev \
         liblzma-dev \
         libssl-dev \
         zlib1g-dev && \
@@ -34,7 +36,7 @@ RUN apt-get update && apt-get install -y \
     https://raw.githubusercontent.com/freeseek/gtc2vcf/master/gtc2vcf.h \
     https://raw.githubusercontent.com/freeseek/gtc2vcf/master/affy2vcf.c \
     https://raw.githubusercontent.com/freeseek/gtc2vcf/master/BAFregress.c && \
-    ./configure --enable-libcurl --enable-s3 --enable-gcs && \
+    ./configure --enable-libcurl --enable-s3 --enable-gcs --with-libdeflate --enable-bz2 --enable-lzma && \
     make && \
     strip bcftools plugins/*.so && \
     make DESTDIR=/bcftools_install install && \
