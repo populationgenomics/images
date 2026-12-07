@@ -1,8 +1,11 @@
 FROM debian:bookworm-slim
 
-ARG VERSION=v0.2.2
+# install procps for NextFlow compatibility
+RUN apt-get update && apt-get install -y procps && rm -rf /var/lib/apt/lists/*
 
-ADD https://github.com/brentp/echtvar/releases/download/${VERSION}/echtvar /bin/echtvar
+ARG ECHTVAR_VERSION=v0.2.4
+
+ADD "https://github.com/brentp/echtvar/releases/download/${ECHTVAR_VERSION}/echtvar-${ECHTVAR_VERSION}-x86_64-unknown-linux-musl" /bin/echtvar
 
 RUN chmod +x /bin/echtvar
 
