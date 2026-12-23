@@ -108,7 +108,7 @@ ruff==0.11.0
     # via -r requirements-dev.in
 six==1.17.0
     # via python-dateutil
-urllib3==2.3.0
+urllib3==2.8.0
     # via requests
 virtualenv==20.29.3
     # via pre-commit
