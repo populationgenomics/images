@@ -14,7 +14,10 @@ RUN apt-get update && apt-get install -y \
         libssl3 \
         zlib1g && \
     rm -r /var/lib/apt/lists/* && \
-    rm -r /var/cache/apt/*
+    rm -r /var/cache/apt/* && \
+    pip install --no-cache-dir \
+        jinja2 \
+        loguru
 
 FROM base AS compiler
 
