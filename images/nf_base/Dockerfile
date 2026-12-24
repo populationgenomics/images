@@ -24,4 +24,6 @@ RUN apt-get update -y && \
     rm -r /var/cache/apt/* && \
     pip install --no-cache-dir \
     metamist \
+    jinja2 \
+    loguru \
     cpg-utils>=${VERSION}
