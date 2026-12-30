@@ -12,10 +12,12 @@ cfgv==3.4.0
     # via pre-commit
 charset-normalizer==3.4.1
     # via requests
-distlib==0.3.9
+distlib==0.4.5
     # via virtualenv
-filelock==3.18.0
-    # via virtualenv
+filelock==4.7.0
+    # via
+    #   python-discovery
+    #   virtualenv
 google-api-core[grpc]==2.24.2
     # via
     #   google-cloud-artifact-registry
@@ -62,9 +64,11 @@ idna==3.10
     # via requests
 nodeenv==1.9.1
     # via pre-commit
-packaging==24.2
-    # via google-cloud-bigquery
-platformdirs==4.3.6
+packaging==26.4
+    # via
+    #   google-cloud-bigquery
+    #   virtualenv
+platformdirs==4.16.0
     # via virtualenv
 polars==1.25.2
     # via -r requirements.in
@@ -94,6 +98,8 @@ pyasn1-modules==0.4.1
     # via google-auth
 python-dateutil==2.9.0.post0
     # via google-cloud-bigquery
+python-discovery==1.9.16
+    # via virtualenv
 pyyaml==6.0.2
     # via
     #   -r requirements-dev.in
@@ -110,5 +116,5 @@ six==1.17.0
     # via python-dateutil
 urllib3==2.3.0
     # via requests
-virtualenv==20.29.3
+virtualenv==21.14.13
     # via pre-commit
